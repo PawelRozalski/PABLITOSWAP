@@ -45,6 +45,19 @@ contract PablitoSwapLPInvariantTest is StdInvariant, Test {
     }
 
 
+    // does totalLiquidity always equal the sum of all users with LP?
+    function invariant_totalLiquidityMatchesUserLiquidity() public view {
+
+        uint256 totalUserLiquidity =
+            calc.userLiquidity(handler.Degen1()) +
+            calc.userLiquidity(handler.Degen2()) +
+            calc.userLiquidity(handler.Degen3()) +
+            calc.userLiquidity(handler.Degen4());
+
+        assertEq(calc.totalLiquidity(), totalUserLiquidity);
+
+    }
+
 
 
 }
