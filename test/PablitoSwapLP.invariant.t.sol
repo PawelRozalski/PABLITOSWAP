@@ -79,6 +79,19 @@ contract PablitoSwapLPInvariantTest is StdInvariant, Test {
     }
 
 
+    // does a empty pool always have zero reserves?
+    function invariant_emptyPoolHasNoLiquidity() public view {
+
+        if (calc.totalLiquidity() == 0) {
+
+            assertEq(calc.reserveA(), 0);
+            assertEq(calc.reserveB(), 0);
+            
+        }
+
+    }
+
+
 
 
 }
