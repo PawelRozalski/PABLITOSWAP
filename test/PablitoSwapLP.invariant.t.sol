@@ -58,6 +58,14 @@ contract PablitoSwapLPInvariantTest is StdInvariant, Test {
 
     }
 
+    // are both reserves always zero or both non-zero?
+    function invariant_reservesAreZeroTogether() public view {
+
+        assertEq(calc.reserveA() == 0, calc.reserveB() == 0);
+
+    }
+
+
 
 
 }
