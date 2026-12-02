@@ -36,6 +36,7 @@ contract PablitoSwapLPInvariantTest is StdInvariant, Test {
 
     }
 
+
     // does the PablitoSwapLP contract hold at least the amount of tokens recorded in its reserves?
     function invariant_tokenBalancesReserves() public view {
 
@@ -58,10 +59,22 @@ contract PablitoSwapLPInvariantTest is StdInvariant, Test {
 
     }
 
+
     // are both reserves always zero or both non-zero?
     function invariant_reservesAreZeroTogether() public view {
 
         assertEq(calc.reserveA() == 0, calc.reserveB() == 0);
+
+    }
+
+
+    // can any user own more liquidity than the entire pool?
+    function invariant_userLiquidityNeverExceedsTotal() public view {
+
+        assertLe(calc.userLiquidity(handler.Degen1()), calc.totalLiquidity());
+        assertLe(calc.userLiquidity(handler.Degen2()), calc.totalLiquidity());
+        assertLe(calc.userLiquidity(handler.Degen3()), calc.totalLiquidity());
+        assertLe(calc.userLiquidity(handler.Degen4()), calc.totalLiquidity());
 
     }
 
