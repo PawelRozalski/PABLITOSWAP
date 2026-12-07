@@ -86,6 +86,17 @@ contract PablitoSwapLPInvariantTest is StdInvariant, Test {
 
             assertEq(calc.reserveA(), 0);
             assertEq(calc.reserveB(), 0);
+
+        }
+
+    }
+
+
+    // did K stay the same or increase?
+    function invariant_swapDoesNotDecreaseK() public view {
+    
+        if (handler.hasExecutedSwap()) {
+            assertGe(handler.lastSwapKAfter(), handler.lastSwapKBefore());
             
         }
 
