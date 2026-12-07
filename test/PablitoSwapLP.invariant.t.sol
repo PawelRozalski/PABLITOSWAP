@@ -92,7 +92,7 @@ contract PablitoSwapLPInvariantTest is StdInvariant, Test {
     }
 
 
-    // did K stay the same or increase?
+    // did K after swap stay the same or increase?
     function invariant_swapDoesNotDecreaseK() public view {
     
         if (handler.hasExecutedSwap()) {
