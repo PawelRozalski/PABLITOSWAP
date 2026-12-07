@@ -132,6 +132,8 @@ contract PablitoSwapLPHandler is Test {
 
         vm.stopPrank();
 
+        lastSwapKAfter = calc.reserveA() * calc.reserveB();
+
     }
 
 
