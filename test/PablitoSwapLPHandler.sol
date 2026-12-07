@@ -134,6 +134,9 @@ contract PablitoSwapLPHandler is Test {
 
         lastSwapKAfter = calc.reserveA() * calc.reserveB();
 
+        // choose "true" for assert in "invariant_swapDoesNotDecreaseK"
+        hasExecutedSwap = true;
+
     }
 
 
