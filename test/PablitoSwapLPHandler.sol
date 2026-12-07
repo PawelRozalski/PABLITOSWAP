@@ -21,6 +21,10 @@ contract PablitoSwapLPHandler is Test {
     address public Degen3 = address(0x3);
     address public Degen4 = address(0x4);
 
+    uint256 public lastSwapKBefore;             // save before swap
+    uint256 public lastSwapKAfter;              // save after swap
+    bool public hasExecutedSwap;                // true or false for: whether handler make one swap?
+
 
     constructor (PablitoSwapLP _calc, MockERC20 _tokenA, MockERC20 _tokenB) {
 
