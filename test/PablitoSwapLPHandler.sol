@@ -122,6 +122,8 @@ contract PablitoSwapLPHandler is Test {
         if (amountOut == 0) return;
 
 
+        lastSwapKBefore = calc.reserveA() * calc.reserveB();
+
         vm.startPrank(actor);
 
         IERC20(tokenIn).approve(address(calc), amountIn);
