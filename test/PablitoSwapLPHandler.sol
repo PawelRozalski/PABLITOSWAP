@@ -153,11 +153,15 @@ contract PablitoSwapLPHandler is Test {
 
         liquidity = bound(liquidity, 1, userLP);
 
+        totalLiquidityBefore = calc.totalLiquidity(); 
+
         vm.startPrank(actor);
 
         calc.removeLiquidity(liquidity);
 
         vm.stopPrank();
+
+        totalLiquidityAfter = calc.totalLiquidity();
 
     }
 
