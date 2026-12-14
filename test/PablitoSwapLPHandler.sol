@@ -25,6 +25,9 @@ contract PablitoSwapLPHandler is Test {
     uint256 public lastSwapKAfter;              // save after swap
     bool public hasExecutedSwap;                // true or false for: whether handler make one swap?
 
+    uint256 public totalLiquidityBefore;
+    uint256 public totalLiquidityAfter;
+
 
     constructor (PablitoSwapLP _calc, MockERC20 _tokenA, MockERC20 _tokenB) {
 
