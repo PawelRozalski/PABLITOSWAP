@@ -103,6 +103,12 @@ contract PablitoSwapLPInvariantTest is StdInvariant, Test {
     }
 
 
+    // total liquidity is the same or decreased?
+    function invariant_removeLiquidityTotalLiqCondition() public view {
+    
+        assertLe(handler.totalLiquidityAfter(), handler.totalLiquidityBefore()); 
+
+    }
 
 
 
