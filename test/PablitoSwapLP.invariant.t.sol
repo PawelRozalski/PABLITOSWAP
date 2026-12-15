@@ -111,7 +111,16 @@ contract PablitoSwapLPInvariantTest is StdInvariant, Test {
     }
 
 
+    // could user drain pool on the minus?
+    function invariant_swapDoesNotDrainPool() public view {
+    
+        if (handler.hasExecutedSwap()) {
+            assertGt(handler.reserveAAfter(), 0);
+            assertGt(handler.reserveBAfter(), 0);
 
+        }
+
+    }
 
 
 
