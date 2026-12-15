@@ -28,6 +28,12 @@ contract PablitoSwapLPHandler is Test {
     uint256 public totalLiquidityBefore;
     uint256 public totalLiquidityAfter;
 
+    uint256 public reserveABefore;
+    uint256 public reserveBBefore;
+    uint256 public reserveAAfter;
+    uint256 public reserveBAfter;
+
+
 
     constructor (PablitoSwapLP _calc, MockERC20 _tokenA, MockERC20 _tokenB) {
 
@@ -139,6 +145,7 @@ contract PablitoSwapLPHandler is Test {
 
         // choose "true" for assert in "invariant_swapDoesNotDecreaseK"
         hasExecutedSwap = true;
+
 
     }
 
