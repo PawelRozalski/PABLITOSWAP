@@ -130,6 +130,8 @@ contract PablitoSwapLPHandler is Test {
 
         if (amountOut == 0) return;
 
+        reserveABefore = calc.reserveA();
+        reserveBBefore = calc.reserveB();
 
         lastSwapKBefore = calc.reserveA() * calc.reserveB();
 
@@ -146,6 +148,8 @@ contract PablitoSwapLPHandler is Test {
         // choose "true" for assert in "invariant_swapDoesNotDecreaseK"
         hasExecutedSwap = true;
 
+        reserveAAfter = calc.reserveA();
+        reserveBAfter = calc.reserveB();
 
     }
 
