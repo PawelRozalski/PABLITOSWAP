@@ -123,6 +123,12 @@ contract PablitoSwapLPInvariantTest is StdInvariant, Test {
     }
 
 
+    // could user remove more LP tokens than have?
+    function invariant_removeLiquidityCannotExceedUserShares() public view {
+    
+        assertLe(handler.lastLiquidity(), handler.userLiquidity());
+
+    }
 
 
 
