@@ -33,6 +33,9 @@ contract PablitoSwapLPHandler is Test {
     uint256 public reserveAAfter;
     uint256 public reserveBAfter;
 
+    uint256 public userLiquidity;
+    uint256 public lastLiquidity;
+
 
 
     constructor (PablitoSwapLP _calc, MockERC20 _tokenA, MockERC20 _tokenB) {
