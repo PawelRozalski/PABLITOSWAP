@@ -131,6 +131,23 @@ contract PablitoSwapLPInvariantTest is StdInvariant, Test {
     }
 
 
+    // does the user receive correct token amounts when removing liquidity?
+    function invariant_removeLiquidityPayoutIsCorrect() public view {
+
+        if (handler.hasExecutedRemoveLiquidity()) {
+
+            uint256 expectedA = (handler.lastLiquidity() * handler.removeReserveABefore()) / handler.totalLiquidityBefore();    
+            uint256 expectedB = (handler.lastLiquidity() * handler.removeReserveBBefore()) / handler.totalLiquidityBefore();
+
+            uint256 actualA = handler.amountAAfter() - handler.amountABefore();
+            uint256 actualB = handler.amountBAfter() - handler.amountBBefore();
+
+            assertEq(actualA, expectedA);
+            assertEq(actualB, expectedB);
+
+        }
+
+    }
 
 
 }

@@ -177,6 +177,7 @@ contract PablitoSwapLPHandler is Test {
 
 
         liquidity = bound(liquidity, 1, userLP);
+        
         userLiquidity = userLP;
 
         lastLiquidity = liquidity;
