@@ -181,6 +181,13 @@ contract PablitoSwapLPHandler is Test {
 
         lastLiquidity = liquidity;
 
+
+        amountABefore = tokenA.balanceOf(actor);
+        amountBBefore = tokenB.balanceOf(actor);
+
+        removeReserveABefore = calc.reserveA();
+        removeReserveBBefore = calc.reserveB();
+
         totalLiquidityBefore = calc.totalLiquidity(); 
 
         vm.startPrank(actor);
@@ -192,6 +199,12 @@ contract PablitoSwapLPHandler is Test {
         hasExecutedRemoveLiquidity = true;
 
         totalLiquidityAfter = calc.totalLiquidity();
+
+        removeReserveAAfter = calc.reserveA();
+        removeReserveBAfter = calc.reserveB();
+
+        amountAAfter = tokenA.balanceOf(actor);
+        amountBAfter = tokenB.balanceOf(actor);
 
     }
 
