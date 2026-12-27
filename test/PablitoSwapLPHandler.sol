@@ -36,6 +36,16 @@ contract PablitoSwapLPHandler is Test {
     uint256 public userLiquidity;
     uint256 public lastLiquidity;
 
+    uint256 public removeReserveABefore;
+    uint256 public removeReserveBBefore;
+    uint256 public removeReserveAAfter;
+    uint256 public removeReserveBAfter;
+    bool public hasExecutedRemoveLiquidity;
+    uint256 public amountABefore;
+    uint256 public amountBBefore;
+    uint256 public amountAAfter;
+    uint256 public amountBAfter;
+
 
 
     constructor (PablitoSwapLP _calc, MockERC20 _tokenA, MockERC20 _tokenB) {
@@ -165,7 +175,11 @@ contract PablitoSwapLPHandler is Test {
 
         if (userLP == 0) return;
 
+
         liquidity = bound(liquidity, 1, userLP);
+        userLiquidity = userLP;
+
+        lastLiquidity = liquidity;
 
         totalLiquidityBefore = calc.totalLiquidity(); 
 
@@ -174,6 +188,8 @@ contract PablitoSwapLPHandler is Test {
         calc.removeLiquidity(liquidity);
 
         vm.stopPrank();
+
+        hasExecutedRemoveLiquidity = true;
 
         totalLiquidityAfter = calc.totalLiquidity();
 

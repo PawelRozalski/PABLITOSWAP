@@ -1,1 +1,1 @@
-invariant_swapDoesNotDrainPool
+invariant_removeLiquidityCannotExceedUserShares
