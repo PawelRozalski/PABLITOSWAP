@@ -22,10 +22,16 @@ contract PablitoSwapLP {
 
     // these variables: are set once in deployment and can't be changed
     constructor (address _tokenA, address _tokenB) {
+
+        require(_tokenA != address(0), "Invalid tokenA");
+        require(_tokenB != address(0), "Invalid tokenB");
+        require(_tokenA != _tokenB, "Tokens must be different"); 
+
         tokenA = _tokenA;
         tokenB = _tokenB;
 
         pablitoSwap = msg.sender;
+        
     }
 
 
