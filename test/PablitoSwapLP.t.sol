@@ -96,6 +96,14 @@ contract PablitoSwapLPTest is Test {
     }
 
 
+    function test_Constructor_RevertWhenTokensAreSame() public {
+
+        vm.expectRevert("Tokens must be different");
+        new PablitoSwapLP(address(tokenA), address(tokenA));
+
+    }
+
+
     function test_InitialState() public {
         
         uint256 actualTotalLiquidity;
