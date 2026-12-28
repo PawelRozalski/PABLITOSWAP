@@ -88,6 +88,14 @@ contract PablitoSwapLPTest is Test {
     }
 
 
+    function test_Constructor_RevertWhenAddressTokenBIsZero() public {
+
+        vm.expectRevert("Invalid tokenB");
+        new PablitoSwapLP(address(tokenA), address(0));
+
+    }
+
+
     function test_InitialState() public {
         
         uint256 actualTotalLiquidity;
