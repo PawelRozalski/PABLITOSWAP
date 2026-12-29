@@ -24,13 +24,14 @@ contract PablitoSwap {
         require(_tokenA != address(0), "Invalid tokenA");
         require(_tokenB != address(0), "Invalid tokenB");
         require(_lpAddress != address(0), "Invalid LP");
+        require(_tokenA != _tokenB, "Tokens must be different");
 
 
         tokenA = _tokenA;
         tokenB = _tokenB;
         owner = msg.sender;
         lpContract = PablitoSwapLP(_lpAddress);
-        
+
     }
 
 
