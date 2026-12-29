@@ -440,6 +440,14 @@ contract PablitoSwapLPTest is Test {
     }
 
 
+    function test_CalculateAmountOut_RevertWhenAddressTokenIsZero() public {
+
+        vm.expectRevert("Invalid token");
+        calc.calculateAmountOut(amountA, address(0));
+
+    }
+
+
     // correct result for token A valuation, forntend expected Tokena B
     function test_CalculateAmountOut_FromTokenAToTokenB() public {
 
