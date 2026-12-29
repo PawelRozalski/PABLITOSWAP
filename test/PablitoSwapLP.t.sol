@@ -442,7 +442,7 @@ contract PablitoSwapLPTest is Test {
 
     function test_CalculateAmountOut_RevertWhenAddressTokenIsZero() public {
 
-        vm.expectRevert("Invalid token");
+        vm.expectRevert("Not this token");
         calc.calculateAmountOut(amountA, address(0));
 
     }
