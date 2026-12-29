@@ -144,6 +144,8 @@ event RemoveLiquidity(address indexed user, uint256 amountA, uint256 amountB, ui
         // amount from user without fee
         uint256 amountWithoutFee = amountIn * (1000 - fee) / 1000;
 
+        // Check tokens A = A, B = B
+        require(tokenIn == tokenA || tokenIn == tokenB, "Not this token");
 
         // when tokenA: then reserveA + amountA and reserveB - amountB 
         if (tokenIn == tokenA) {

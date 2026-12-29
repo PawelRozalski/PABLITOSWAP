@@ -1,1 +1,1 @@
-invariant_removeLiquidityCannotExceedUserShares
+test_CalculateAmountOut_RevertWhenAddressTokenIsZero
