@@ -587,6 +587,15 @@ contract PablitoSwapLPTest is Test {
     }
 
 
+    // check other address
+    function test_Swap_RevertWhenInvalidAddressToken() public {
+
+        vm.expectRevert("Not this token");
+        calc.swap(address(0x1234), amountA, 0);
+
+    }
+
+
     function test_Swap_FromAToB() public {
 
         // add new pool
