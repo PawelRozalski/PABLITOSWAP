@@ -75,6 +75,14 @@ contract PablitoSwapTest is Test {
     }
 
 
+    function test_Constructor_RevertWhenTokensAreSame() public {
+
+        vm.expectRevert("Tokens must be different");
+        new PablitoSwap(address(tokenA), address(tokenA), address(lpContract));
+
+    }
+
+
     function test_Integration_AddLiquidity() public {
 
         vm.startPrank(address(caller));
