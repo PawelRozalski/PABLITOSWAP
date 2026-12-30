@@ -83,6 +83,14 @@ contract PablitoSwapTest is Test {
     }
 
 
+    function test_Constructor_RevertWhenAddressLPInvalid() public {
+
+        vm.expectRevert("Invalid LP");
+        new PablitoSwap(address(tokenA), address(tokenB), address(0));
+
+    }
+
+
     function test_Integration_AddLiquidity() public {
 
         vm.startPrank(address(caller));
