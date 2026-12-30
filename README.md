@@ -1,6 +1,24 @@
 # PABLITOSWAP
 DEX
 
+# Testing
+The project uses Foundry for smart contract testing.
+
+# To run all tests:
+forge test
+
+# To run tests and generate a code coverage report:
+forge coverage
+
+# Test Results
+
+Total tests: 71
+
+Passed: 71
+
+Failed: 0
+
+Skipped: 0
 
 ### Test Coverage:
 
