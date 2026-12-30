@@ -62,7 +62,7 @@ contract PablitoSwapTest is Test {
     function test_Constructor_RevertWhenAddressTokenAIsZero() public {
 
         vm.expectRevert("Invalid tokenA");
-        new PablitoSwap(address(0), address(tokenB), address(lpContract));
+        new PablitoSwap(address(0), address(tokenB), address(calc));
     
     }
 
@@ -70,7 +70,7 @@ contract PablitoSwapTest is Test {
     function test_Constructor_RevertWhenAddressTokenBIsZero() public {
 
         vm.expectRevert("Invalid tokenB");
-        new PablitoSwap(address(tokenA), address(0), address(lpContract));
+        new PablitoSwap(address(tokenA), address(0), address(calc));
     
     }
 
@@ -78,7 +78,7 @@ contract PablitoSwapTest is Test {
     function test_Constructor_RevertWhenTokensAreSame() public {
 
         vm.expectRevert("Tokens must be different");
-        new PablitoSwap(address(tokenA), address(tokenA), address(lpContract));
+        new PablitoSwap(address(tokenA), address(tokenA), address(calc));
 
     }
 
