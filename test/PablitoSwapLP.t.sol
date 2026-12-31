@@ -1014,5 +1014,26 @@ contract PablitoSwapLPTest is Test {
     }
 
 
+    function test_Regression_FailedSwapDoesNotChangeReserves_EG() public {
+
+        calc.addLiquidity(amountA, amountB);
+
+        uint256 reserveABefore = calc.reserveA();
+        uint256 reserveBBefore = calc.reserveB();
+
+        tokenA.approve(address(calc), amountA);
+
+        // expect swap to revert because minAmountOut is too high
+        vm.expectRevert();
+
+        // attempt swap with imposible slippage requirement
+        calc.swap(address(tokenA), amountA, type(uint256).max);
+
+        // reserves must remain unchanged
+        assertEq(calc.reserveA(), reserveABefore);
+        assertEq(calc.reserveB(), reserveBBefore);
+
+    }
+
 
 }
