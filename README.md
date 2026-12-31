@@ -12,9 +12,9 @@ forge coverage
 
 # Test Results
 
-Total tests: 71
+Total tests: 72
 
-Passed: 71
+Passed: 72
 
 Failed: 0
 
